@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guion del obispado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1826);--ink:light-dark(#18222f,#eaf0f7);--mute:light-dark(#5b6878,#9fb0c3);--rule:light-dark(#e3e8ef,#22324a);--tint:light-dark(#f3f7fc,#152236);--sky:#1f5fa8;--sky2:light-dark(#1f5fa8,#8cc0ff);--sun:#ffcf5c;--coral:light-dark(#d9483a,#ff7a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.sans,small,h2,h3,nav{font-family:"Alegreya Sans",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sky);color:#fff;position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px 40px;align-items:center;padding-top:30px;padding-bottom:64px}
+.church{font:500 15px "Alegreya Sans",sans-serif;color:#d6e6f8;margin:0 0 8px}
+h1{font:800 clamp(32px,5vw,50px)/1.04 "Alegreya Sans",sans-serif;max-width:16ch}
+.when{font-size:19px;margin-top:10px}
+.board{background:rgba(9,38,78,.55);border-radius:10px;padding:10px 18px}
+.board div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;border-top:1px solid rgba(255,207,92,.25)}
+.board div:first-child{border-top:0}
+.board span{font:500 15px "Alegreya Sans",sans-serif;color:#e3eefa}
+.board b{font:800 36px/1.05 "Alegreya Sans",sans-serif;color:var(--sun);font-variant-numeric:lining-nums tabular-nums}
+.sunart{position:absolute;left:calc(54% - 100px);bottom:-52px;width:200px;height:auto}
+.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px}
+.rays{transform-origin:300px 150px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav{border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:26px}
+nav a{font-weight:700;font-size:17px;color:var(--mute);text-decoration:none;padding:12px 0 10px;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--coral)}
+nav a:focus-visible{outline:2px solid var(--sky2);outline-offset:4px}
+@media(max-width:860px){header .wrap{grid-template-columns:1fr;padding-bottom:52px}.board{max-width:420px}.sunart{left:auto;right:-50px;bottom:auto;top:-62px;width:170px}.church{padding-right:100px}}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <p class="church">La Iglesia de Jesucristo de los Santos de los Últimos Días</p>
+      <h1>Guion del obispado</h1>
+      <p class="when" id="when"></p>
+    </div>
+    <div class="board" id="board" aria-label="Himnos de hoy"></div>
+  </div>
+  <svg class="sunart" viewBox="180 30 240 240" aria-hidden="true">
+    <g class="rays" stroke="#ffcf5c" stroke-width="8" stroke-linecap="round" opacity=".75">
+      <line x1="300" y1="40" x2="300" y2="70"/><line x1="300" y1="230" x2="300" y2="260"/><line x1="190" y1="150" x2="220" y2="150"/><line x1="380" y1="150" x2="410" y2="150"/>
+      <line x1="222" y1="72" x2="243" y2="93"/><line x1="357" y1="207" x2="378" y2="228"/><line x1="378" y1="72" x2="357" y2="93"/><line x1="243" y1="207" x2="222" y2="228"/>
+    </g>
+    <circle cx="300" cy="150" r="62" fill="#ffcf5c"/>
+  </svg>
+  <svg class="hills" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 Q250 0 500 35 T1000 25 V70 H0Z" fill="#4f8fd6"/>
+    <path d="M0 58 Q300 25 600 55 T1000 50 V70 H0Z" fill="#7fb0e6"/>
+  </svg>
+</header>
+
+<style>
+main.wrap{padding-top:22px;padding-bottom:40px}
+.view[hidden]{display:none}
+h2{font-weight:800;font-size:22px;line-height:1.2;margin:26px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h2:first-child{margin-top:0}
+h2 small{font-weight:500;font-size:15px;color:var(--mute)}
+/* Filas cortas en orden, que fluyen en columnas */
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 28px;border-top:1px solid var(--rule)}
+.r{padding:8px 0;border-bottom:1px solid var(--rule)}
+.r small{display:block;font-size:14px;color:var(--mute);line-height:1.3}
+.r b{font-weight:500}
+.r .n{font:800 17px "Alegreya Sans",sans-serif;color:var(--sky2);margin-right:6px}
+/* Canciones de los niños */
+.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.item{background:var(--tint);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:0 12px;align-content:start;break-inside:avoid}
+.item .n{font:800 26px/1.1 "Alegreya Sans",sans-serif;color:var(--sky2);text-align:right;font-variant-numeric:lining-nums}
+.item .t{font-weight:700;font-size:18px;line-height:1.25}
+.item .s{font-size:14px;color:var(--mute);font-family:"Alegreya Sans",sans-serif}
+.talks{grid-column:2;margin-top:8px;padding-left:10px;border-left:3px solid var(--sun)}
+.talks small{font-weight:700;font-size:13px;color:var(--mute)}
+.talks p{line-height:1.4}
+.close{margin-top:22px;font-style:italic;color:var(--sky2)}
+</style>
+<main class="wrap">
+  <style>
+  .intro{color:var(--mute);font-size:15px;max-width:70ch}
+  .steps{columns:2 320px;column-gap:32px;margin-top:10px}
+  .step{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:0 10px;padding:12px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+  .step.wide{column-span:all}
+  .step>.i{font:800 18px/1.3 "Alegreya Sans",sans-serif;color:var(--sky2);text-align:right}
+  .step h3{font-weight:700;font-size:18px;line-height:1.3}
+  .step .m{font:500 14px "Alegreya Sans",sans-serif;color:var(--mute);white-space:nowrap;padding-top:3px}
+  .step p{margin-top:4px;font-size:16px}
+  .say{font-style:italic;border-left:3px solid var(--coral);padding:1px 0 1px 10px;margin-top:6px}
+  .step label{display:flex;gap:8px;align-items:center;min-height:32px;font:400 16px "Alegreya Sans",sans-serif;cursor:pointer}
+  .step input{width:19px;height:19px;accent-color:var(--sky);flex:none}
+  .step label:has(input:checked){color:var(--mute);text-decoration:line-through}
+  .step .songs{margin-top:10px;gap:8px}
+  .step .item{padding:8px 12px}
+  </style>
+  <section id="v-obispado"></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--rule);color:var(--mute);font:400 14px "Alegreya Sans",sans-serif;padding:14px 0 28px}
+@media print{
+  @page{size:letter;margin:11mm 12mm}
+  body{font-size:10.5pt;background:#fff;color:#000}
+  nav,footer,.sunart,.hills{display:none}
+  header{background:none;color:#000}
+  header .wrap,main.wrap{padding:0;max-width:none}
+  header .wrap{grid-template-columns:1fr auto;padding-bottom:8px;border-bottom:2px solid var(--sky);margin-bottom:10px}
+  .church{color:#555;font-size:9pt;margin:0}
+  h1{font-size:22pt;max-width:none}.when{font-size:11pt;margin-top:2px}
+  .board{background:none;border:1.5px solid var(--sky);padding:4px 12px}
+  .board span{color:#333;font-size:9pt}.board b{color:var(--sky);font-size:18pt}
+  h2{font-size:13pt;margin:12px 0 4px}
+  .flow{grid-template-columns:repeat(3,1fr)}
+  .r{padding:4px 0}.r small{font-size:8.5pt}
+  .songs{grid-template-columns:1fr 1fr;gap:6px}
+  .item{background:none;border:1px solid #ccd6e2;padding:6px 10px}
+  .item .t{font-size:11pt}.item .n{font-size:15pt}
+  .steps{columns:2;column-gap:18px}
+  .step{padding:6px 0}.step h3{font-size:11pt}.step p,.step label{font-size:10pt}.step label{min-height:0}
+  .intro{font-size:9pt}
+}
+</style>
+<footer class="wrap">Para imprimir o guardar en PDF, abre esta página en el navegador y usa Ctrl+P. Cabe en dos hojas tamaño carta.</footer>
+
+<script>
+{
+/* ====== DATOS: edita aquí ====== */
+const D={
+  barrio:"Barrio Obelisco", fecha:"domingo 13 de diciembre de 2026", hora:"",
+  preside:"Obispo Luis Hernández",
+  dirige:"Miembro del Obispado",
+  himnoInicial:{n:"123",t:"Regocijad, Jesús nació"}, oracionInicial:"Samuel",
+  himnoSacramental:{n:"102",t:"Hoy con humildad te pido"},
+  bienvenidaPrimaria:"Presidencia de la Primaria",
+  segs:[
+    {n:"16",t:"Mi Padre Celestial me ama",part:["Fabio","Abraham","Hamid"]},
+    {n:"86",t:"El plan de Dios puedo seguir",part:["Santiago","Adbiel","Abinadí"]},
+    {n:"20",t:"Mandó a Su Hijo",part:["Austin","Dilan","Jade"]},
+    {n:"6",t:"Oración de un niño",part:["Ivonne","Sophia"]},
+    {n:"1009",t:"Getsemaní",libro:"Himnos — Para el hogar y la Iglesia",part:["Brianna","Annie","Samuel"]}
+  ],
+  cancionFinal:{n:"58",t:"Sigue al Profeta"},
+  palabrasPrimaria:"Presidencia de la Primaria",
+  mensajeFinal:"Obispo Luis Hernández",
+  oracionClausura:"Ivaneth Quintero"
+};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nPart=D.segs.reduce((a,s)=>a+s.part.length,0);
+const primMin=Math.round(1+3*(D.segs.length+1)+0.75*nPart);
+const r=(l,v)=>`<div class="r"><small>${l}</small><b>${v}</b></div>`;
+const hy=h=>`<span class="n">${esc(h.n)}</span>${esc(h.t)}`;
+const item=(s,last)=>`<div class="item"><div class="n">${esc(s.n)}</div><div><div class="t">${esc(s.t)}</div><div class="s">${last?'Canción final, ':''}canta la Primaria${s.libro?'. '+esc(s.libro):''}</div></div>${s.part?`<div class="talks"><small>Participaciones</small><p>${s.part.map(esc).join('<br>')}</p></div>`:''}</div>`;
+const songs=`<div class="songs">${D.segs.map(s=>item(s)).join('')}${item(D.cancionFinal,true)}</div>`;
+
+document.getElementById('when').innerHTML=`Presentación Anual de la Primaria<br>${esc(D.barrio)}, ${esc(D.fecha)}${D.hora?', '+esc(D.hora):''}`;
+document.getElementById('board').innerHTML=[["Himno inicial",D.himnoInicial.n],["Himno sacramental",D.himnoSacramental.n],["Canción final",D.cancionFinal.n]].map(([l,n])=>`<div><span>${l}</span><b>${esc(n)}</b></div>`).join('');
+
+/* Guion del obispado */
+let k=0;
+const chk=a=>a.map(t=>`<label><input type="checkbox" id="c${k++}">${t}</label>`).join('');
+const steps=[
+ ["Música de preludio","",`<p>El obispado en el estrado 5 minutos antes.</p>`],
+ ["Bienvenida y reconocimientos","2 min",`<p>Preside: ${esc(D.preside)}. Dirige: ${esc(D.dirige)}.</p>
+  <p class="say">Hermanos y hermanas, bienvenidos a la reunión sacramental del ${esc(D.barrio)}. Hoy los niños de la Primaria nos compartirán su Presentación Anual.</p>${chk(["Reconocer a las autoridades presentes"])}`],
+ ["Anuncios del barrio","1 min",`<p>Breves.</p>`],
+ ["Himno inicial y oración","4 min",`<p>Himno ${esc(D.himnoInicial.n)}, <i>${esc(D.himnoInicial.t)}</i>. Oración: ${esc(D.oracionInicial)}.</p>`],
+ ["Asuntos del barrio y de la estaca","3 min",chk(["Relevos","Sostenimientos","Miembros nuevos o bautizados"])+`
+  <p class="say">Quienes deseen expresar agradecimiento por su servicio, pueden manifestarlo levantando la mano.</p>
+  <p class="say">Quienes deseen sostenerlos, sírvanse manifestarlo. Si alguien se opone, puede manifestarlo.</p>`],
+ ["Himno sacramental y Santa Cena","15 min",`<p>Himno ${esc(D.himnoSacramental.n)}, <i>${esc(D.himnoSacramental.t)}</i>.</p>
+  <p class="say">Ahora cantaremos el himno sacramental, después del cual el Sacerdocio Aarónico bendecirá y repartirá la Santa Cena.</p>${chk(["Esperar a que terminen de repartir","Agradecer al sacerdocio"])}`],
+ ["Presentación Anual de la Primaria",`unos ${primMin} min`,`<p class="say">Agradecemos al Sacerdocio Aarónico. Ahora cedemos el tiempo a los niños y líderes de la Primaria.</p>
+  <p>Bienvenida: ${esc(D.bienvenidaPrimaria)}. ${D.segs.length+1} canciones y ${nPart} participaciones.</p>${songs}`,"wide"],
+ ["Palabras finales de la Primaria","2 min",`<p>${esc(D.palabrasPrimaria)}</p>`],
+ ["Mensaje final","2 min",`<p>${esc(D.mensajeFinal)}</p>
+  <p class="say">Agradecemos a los niños, a sus maestros y a la presidencia de la Primaria. La oración de clausura la ofrecerá ${esc(D.oracionClausura)}.</p>`],
+ ["Oración de clausura","1 min",`<p>${esc(D.oracionClausura)}</p>`],
+ ["Música de postludio","",`<p>Los niños regresan con sus familias con reverencia.</p>`]
+];
+document.getElementById('v-obispado').innerHTML=`<p class="intro">El texto en cursiva es para leer en voz alta. Duración estimada: unos ${7+3+15+primMin+5} minutos. Según el Manual General (12.1.6), la presentación no incluye ayudas visuales, disfraces ni medios.</p>
+ <div class="steps">${steps.map(([t,m,h,w],i)=>`<div class="step${w?' wide':''}"><div class="i">${i+1}</div><div><h3>${t}</h3>${h}</div><div class="m">${m}</div></div>`).join('')}</div>`;
+
+}
+</script>
+</body>
+</html>
