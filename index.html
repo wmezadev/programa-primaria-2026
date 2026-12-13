@@ -21,7 +21,7 @@ h1,h2,h3,p{margin:0}
 
 <style>
 header{background:var(--sky);color:#fff;position:relative;overflow:hidden}
-header .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px 40px;align-items:center;padding-top:30px;padding-bottom:64px}
+header .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px 40px;align-items:center;padding-top:30px;padding-bottom:84px}
 .church{font:500 15px "Alegreya Sans",sans-serif;color:#e2f2d6;margin:0 0 8px}
 h1{font:800 clamp(32px,5vw,50px)/1.04 "Alegreya Sans",sans-serif;max-width:16ch}
 .when{font-size:19px;margin-top:10px}
@@ -30,7 +30,8 @@ h1{font:800 clamp(32px,5vw,50px)/1.04 "Alegreya Sans",sans-serif;max-width:16ch}
 .board div:first-child{border-top:0}
 .board span{font:500 15px "Alegreya Sans",sans-serif;color:#eef8e6}
 .board b{font:800 36px/1.05 "Alegreya Sans",sans-serif;color:var(--sun);font-variant-numeric:lining-nums tabular-nums}
-.sunart{position:absolute;left:calc(54% - 100px);bottom:-52px;width:200px;height:auto}
+.sunart{position:absolute;left:calc(54% - 95px);bottom:56px;width:190px;height:auto}
+.kids{position:absolute;left:calc(54% - 170px);bottom:16px;width:340px;height:136px}
 .hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px}
 .rays{transform-origin:300px 150px;animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -39,7 +40,7 @@ nav .wrap{display:flex;gap:26px}
 nav a{font-weight:700;font-size:17px;color:var(--mute);text-decoration:none;padding:12px 0 10px;border-bottom:3px solid transparent;min-height:44px}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--coral)}
 nav a:focus-visible{outline:2px solid var(--sky2);outline-offset:4px}
-@media(max-width:860px){header .wrap{grid-template-columns:1fr;padding-bottom:52px}.board{max-width:420px}.sunart{left:auto;right:-50px;bottom:auto;top:-62px;width:170px}.church{padding-right:100px}}
+@media(max-width:999px){header .wrap{grid-template-columns:1fr;padding-bottom:128px}.board{max-width:420px}.sunart{left:auto;right:-50px;bottom:auto;top:-62px;width:170px}.church{padding-right:100px}.kids{left:auto;right:10px;width:250px;height:100px;bottom:14px}}
 </style>
 <header>
   <div class="wrap">
@@ -57,6 +58,7 @@ nav a:focus-visible{outline:2px solid var(--sky2);outline-offset:4px}
     </g>
     <circle cx="300" cy="150" r="62" fill="#f2a65a"/>
   </svg>
+  <svg class="kids" id="kids" viewBox="0 0 300 120" aria-hidden="true"></svg>
   <svg class="hills" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 40 Q250 0 500 35 T1000 25 V70 H0Z" fill="#6cc04a"/>
     <path d="M0 58 Q300 25 600 55 T1000 50 V70 H0Z" fill="#a6dc7e"/>
@@ -84,7 +86,9 @@ h2 small{font-weight:500;font-size:15px;color:var(--mute)}
 .talks{grid-column:2;margin-top:8px;padding-left:10px;border-left:3px solid var(--sun)}
 .talks small{font-weight:700;font-size:13px;color:var(--mute)}
 .talks p{line-height:1.4}
-.close{margin-top:22px;font-style:italic;color:var(--sky2)}
+.farewell{margin-top:30px;background:linear-gradient(to top,#6cc04a 0 10px,#a6dc7e 10px 20px,var(--tint) 20px);border-radius:14px;text-align:center;padding:20px 16px 14px;overflow:hidden;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.farewell svg{display:block;width:min(340px,100%);height:auto;margin:10px auto 0}
+.close{font-style:italic;font-size:20px;color:var(--sky2)}
 </style>
 <main class="wrap">
   <section id="v-congregacion"></section>
@@ -95,7 +99,7 @@ footer{border-top:1px solid var(--rule);color:var(--mute);font:400 14px "Alegrey
 @media print{
   @page{size:letter;margin:11mm 12mm}
   body{font-size:10.5pt;background:#fff;color:#000}
-  nav,footer,.sunart,.hills{display:none}
+  nav,footer,.sunart,.hills,.kids{display:none}
   header{background:none;color:#000}
   header .wrap,main.wrap{padding:0;max-width:none}
   header .wrap{grid-template-columns:1fr auto;padding-bottom:8px;border-bottom:2px solid var(--sky);margin-bottom:10px}
@@ -112,6 +116,7 @@ footer{border-top:1px solid var(--rule);color:var(--mute);font:400 14px "Alegrey
   .steps{columns:2;column-gap:18px}
   .step{padding:6px 0}.step h3{font-size:11pt}.step p,.step label{font-size:10pt}.step label{min-height:0}
   .intro{font-size:9pt}
+  .farewell{margin-top:12px;padding-top:8px}.farewell svg{width:2.2in;margin-top:4px}.close{font-size:12pt}
 }
 </style>
 <footer class="wrap">Para imprimir o guardar en PDF, abre esta página en el navegador y usa Ctrl+P. Cabe en una hoja tamaño carta.</footer>
@@ -139,6 +144,26 @@ const D={
   oracionClausura:"Ivaneth Quintero"
 };
 
+/* ====== Ilustraciones de niños (originales, SVG) ====== */
+const SK=["#f3cfae","#e0a979","#b97a4f","#7f4f30","#f0c39a"];
+const HR=["#3b2416","#c98a3d","#1f1611","#6b3b1f","#e2b24a"];
+const kid=(x,y,o)=>{const s=o.skin,h=o.hair,c=o.shirt;let hair='',back='';
+ if(o.st==='long')back=`<path d="M11 42 Q10 16 30 16 Q50 16 49 42 L51 66 Q42 62 41 52 L19 52 Q18 62 9 66Z" fill="${h}"/>`;
+ if(o.st==='pig')back=`<circle cx="9" cy="40" r="8" fill="${h}"/><circle cx="51" cy="40" r="8" fill="${h}"/>`;
+ if(o.st==='curly')hair=[[16,30],[22,22],[30,19],[38,22],[44,30],[13,38],[47,38]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="7" fill="${h}"/>`).join('');
+ else hair=`<path d="M12.5 40 Q12 19 30 19 Q48 19 47.5 40 Q44 29 34 28 Q30 33 22 30 Q15 32 12.5 40Z" fill="${h}"/>`;
+ const arms=o.arms?`<path d="M16 72 L${o.arms[0]} 84 M44 72 L${o.arms[1]} 84" stroke="${s}" stroke-width="6" stroke-linecap="round"/>`:'';
+ const face=o.sing?`<path d="M21 41 q3.5 -3.5 7 0 M32 41 q3.5 -3.5 7 0" stroke="#3a2a20" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="49.5" rx="3.4" ry="4.3" fill="#8a3a2e"/>`
+  :`<circle cx="24" cy="41" r="2.2" fill="#3a2a20"/><circle cx="36" cy="41" r="2.2" fill="#3a2a20"/><path d="M24 48 q6 5 12 0" stroke="#8a3a2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+ return `<g transform="translate(${x} ${y})">${back}${arms}<path d="M11 104 Q11 66 30 64 Q49 66 49 104Z" fill="${c}"/>${o.shirt==='#ffffff'?'<path d="M11 104 Q11 66 30 64 Q49 66 49 104Z" fill="none" stroke="#dfe8d8" stroke-width="1.5"/>':''}
+ <circle cx="30" cy="42" r="17" fill="${s}"/>${hair}${face}<circle cx="20" cy="47" r="3" fill="#ee8f7a" opacity=".45"/><circle cx="40" cy="47" r="3" fill="#ee8f7a" opacity=".45"/></g>`};
+const note=(x,y,c,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})" fill="${c}"><ellipse cx="0" cy="14" rx="4.5" ry="3.4" transform="rotate(-20 0 14)"/><rect x="3" y="-2" width="2" height="16"/><path d="M5 -2 q7 3 6 10 q-2 -5 -6 -5z"/></g>`;
+const singers=()=>{const k=[{st:'short',shirt:'#f2a65a'},{st:'pig',shirt:'#ffffff'},{st:'curly',shirt:'#9bd36b'},{st:'long',shirt:'#f2a65a'},{st:'short',shirt:'#ffffff'}];
+ return `${note(8,10,'#f2a65a',-10)}${note(285,4,'#ffffff',12)}${note(152,0,'#ffe2c2',0)}`+k.map((o,i)=>kid(10+i*55,(i%2?14:22),{...o,skin:SK[i],hair:HR[i],sing:true})).join('')};
+
+document.getElementById('kids').innerHTML=singers();
+const friends=()=>{const k=[{st:'long',shirt:'#9bd36b'},{st:'short',shirt:'#f2a65a'},{st:'pig',shirt:'#ffffff'},{st:'curly',shirt:'#f2a65a'},{st:'short',shirt:'#9bd36b'}];
+ return k.map((o,i)=>kid(15+i*60,8,{...o,skin:SK[(i+2)%5],hair:HR[(i+1)%5],sing:false,arms:[i?0:6,i<4?60:54]})).join('')};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nPart=D.segs.reduce((a,s)=>a+s.part.length,0);
 const primMin=Math.round(1+3*(D.segs.length+1)+0.75*nPart);
@@ -163,7 +188,7 @@ document.getElementById('v-congregacion').innerHTML=`
  ${songs}
  <h2>Clausura</h2>
  <div class="flow">${r("Palabras finales",esc(D.palabrasPrimaria))}${r("Mensaje final",esc(D.mensajeFinal))}${r("Oración de clausura",esc(D.oracionClausura))}</div>
- <p class="close">Gracias por acompañar a nuestros niños.</p>`;
+ <div class="farewell"><p class="close">Gracias por acompañar a nuestros niños.</p><svg viewBox="0 0 330 112" aria-hidden="true">${friends()}</svg></div>`;
 
 }
 </script>
