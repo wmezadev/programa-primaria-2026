@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1826);--ink:light-dark(#18222f,#eaf0f7);--mute:light-dark(#5b6878,#9fb0c3);--rule:light-dark(#e3e8ef,#22324a);--tint:light-dark(#f3f7fc,#152236);--sky:#1f5fa8;--sky2:light-dark(#1f5fa8,#8cc0ff);--sun:#ffcf5c;--coral:light-dark(#d9483a,#ff7a6b)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111a10);--ink:light-dark(#1c2a19,#ecf3e8);--mute:light-dark(#5c6b58,#a6b8a0);--rule:light-dark(#e4ebdf,#2a3a28);--tint:light-dark(#f1f8ea,#18241a);--sky:#2f7a22;--sky2:light-dark(#2f7a22,#9bd977);--sun:#f2a65a;--coral:light-dark(#cf7424,#f2a65a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
@@ -22,13 +22,13 @@ h1,h2,h3,p{margin:0}
 <style>
 header{background:var(--sky);color:#fff;position:relative;overflow:hidden}
 header .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px 40px;align-items:center;padding-top:30px;padding-bottom:64px}
-.church{font:500 15px "Alegreya Sans",sans-serif;color:#d6e6f8;margin:0 0 8px}
+.church{font:500 15px "Alegreya Sans",sans-serif;color:#e2f2d6;margin:0 0 8px}
 h1{font:800 clamp(32px,5vw,50px)/1.04 "Alegreya Sans",sans-serif;max-width:16ch}
 .when{font-size:19px;margin-top:10px}
-.board{background:rgba(9,38,78,.55);border-radius:10px;padding:10px 18px}
-.board div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;border-top:1px solid rgba(255,207,92,.25)}
+.board{background:rgba(20,58,14,.5);border-radius:10px;padding:10px 18px}
+.board div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;border-top:1px solid rgba(242,166,90,.35)}
 .board div:first-child{border-top:0}
-.board span{font:500 15px "Alegreya Sans",sans-serif;color:#e3eefa}
+.board span{font:500 15px "Alegreya Sans",sans-serif;color:#eef8e6}
 .board b{font:800 36px/1.05 "Alegreya Sans",sans-serif;color:var(--sun);font-variant-numeric:lining-nums tabular-nums}
 .sunart{position:absolute;left:calc(54% - 100px);bottom:-52px;width:200px;height:auto}
 .hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px}
@@ -51,15 +51,15 @@ nav a:focus-visible{outline:2px solid var(--sky2);outline-offset:4px}
     <div class="board" id="board" aria-label="Himnos de hoy"></div>
   </div>
   <svg class="sunart" viewBox="180 30 240 240" aria-hidden="true">
-    <g class="rays" stroke="#ffcf5c" stroke-width="8" stroke-linecap="round" opacity=".75">
+    <g class="rays" stroke="#f2a65a" stroke-width="8" stroke-linecap="round" opacity=".75">
       <line x1="300" y1="40" x2="300" y2="70"/><line x1="300" y1="230" x2="300" y2="260"/><line x1="190" y1="150" x2="220" y2="150"/><line x1="380" y1="150" x2="410" y2="150"/>
       <line x1="222" y1="72" x2="243" y2="93"/><line x1="357" y1="207" x2="378" y2="228"/><line x1="378" y1="72" x2="357" y2="93"/><line x1="243" y1="207" x2="222" y2="228"/>
     </g>
-    <circle cx="300" cy="150" r="62" fill="#ffcf5c"/>
+    <circle cx="300" cy="150" r="62" fill="#f2a65a"/>
   </svg>
   <svg class="hills" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 40 Q250 0 500 35 T1000 25 V70 H0Z" fill="#4f8fd6"/>
-    <path d="M0 58 Q300 25 600 55 T1000 50 V70 H0Z" fill="#7fb0e6"/>
+    <path d="M0 40 Q250 0 500 35 T1000 25 V70 H0Z" fill="#6cc04a"/>
+    <path d="M0 58 Q300 25 600 55 T1000 50 V70 H0Z" fill="#a6dc7e"/>
   </svg>
 </header>
 
@@ -107,7 +107,7 @@ footer{border-top:1px solid var(--rule);color:var(--mute);font:400 14px "Alegrey
   .flow{grid-template-columns:repeat(3,1fr)}
   .r{padding:4px 0}.r small{font-size:8.5pt}
   .songs{grid-template-columns:1fr 1fr;gap:6px}
-  .item{background:none;border:1px solid #ccd6e2;padding:6px 10px}
+  .item{background:none;border:1px solid #cfe0c4;padding:6px 10px}
   .item .t{font-size:11pt}.item .n{font-size:15pt}
   .steps{columns:2;column-gap:18px}
   .step{padding:6px 0}.step h3{font-size:11pt}.step p,.step label{font-size:10pt}.step label{min-height:0}
