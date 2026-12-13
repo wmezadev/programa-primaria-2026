@@ -95,6 +95,19 @@ h2 small{font-weight:500;font-size:15px;color:var(--mute)}
   <style>
   .intro{color:var(--mute);font-size:15px;max-width:70ch}
   .steps{columns:2 320px;column-gap:32px;margin-top:10px}
+  .tl{margin:18px 0 18px}
+  .tl-wrap{position:relative}
+  .tl-hour{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--coral)}
+  .tl-hour span{position:absolute;top:-18px;left:-12px;font:700 12px "Alegreya Sans",sans-serif;color:var(--coral)}
+  .tl-bar{display:flex;height:56px;border-radius:10px;overflow:hidden;gap:2px}
+  .tl-bar div{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 10px;color:#1c2a19;overflow:hidden;white-space:nowrap}
+  .tl-bar b{font:700 15px "Alegreya Sans",sans-serif;overflow:hidden;text-overflow:ellipsis}.tl-bar span{font:500 13px "Alegreya Sans",sans-serif}
+  .tl-ticks{display:flex;font:500 13px "Alegreya Sans",sans-serif;color:var(--mute);margin-top:4px}
+  .tl-ticks .end{flex:0 0 auto}
+  .tl-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 24px;font:400 15px "Alegreya Sans",sans-serif}
+  .tl-list i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+  .tl-list b{margin-right:4px}
+  @media(max-width:600px){.tl-bar b,.tl-bar span{display:none}.tl-bar{height:22px}}
   .step{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:0 10px;padding:12px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
   .step.wide{column-span:all}
   .step>.i{font:800 18px/1.3 "Alegreya Sans",sans-serif;color:var(--sky2);text-align:right}
@@ -133,6 +146,7 @@ footer{border-top:1px solid var(--rule);color:var(--mute);font:400 14px "Alegrey
   .steps{columns:2;column-gap:18px}
   .step{padding:6px 0}.step h3{font-size:11pt}.step p,.step label{font-size:10pt}.step label{min-height:0}
   .intro{font-size:9pt}
+  .tl-bar{height:38px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.tl-bar b{font-size:10pt}.tl-bar span{font-size:8.5pt}.tl-list{font-size:9pt;gap:1px 18px;margin-top:6px}.tl-list i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tl{margin-bottom:8px}
 }
 </style>
 <footer class="wrap">Para imprimir o guardar en PDF, abre esta página en el navegador y usa Ctrl+P. Cabe en dos hojas tamaño carta.</footer>
@@ -155,6 +169,7 @@ const D={
     {n:"1009",t:"Getsemaní",libro:"Himnos — Para el hogar y la Iglesia",part:["Brianna","Annie","Samuel"]}
   ],
   cancionFinal:{n:"58",t:"Sigue al Profeta"},
+  himnoFinal:{n:"203",t:""},
   palabrasPrimaria:"Presidencia de la Primaria",
   mensajeFinal:"Obispo Luis Hernández",
   oracionClausura:"Ivaneth Quintero"
@@ -183,11 +198,11 @@ const nPart=D.segs.reduce((a,s)=>a+s.part.length,0);
 const primMin=Math.round(1+3*(D.segs.length+1)+0.75*nPart);
 const r=(l,v)=>`<div class="r"><small>${l}</small><b>${v}</b></div>`;
 const hy=h=>`<span class="n">${esc(h.n)}</span>${esc(h.t)}`;
-const item=(s,last)=>`<div class="item"><div class="n">${esc(s.n)}</div><div><div class="t">${esc(s.t)}</div><div class="s">${last?'Canción final, ':''}canta la Primaria${s.libro?'. '+esc(s.libro):''}</div></div>${s.part?`<div class="talks"><small>Participaciones</small><p>${s.part.map(esc).join('<br>')}</p></div>`:''}</div>`;
+const item=(s,last)=>`<div class="item"><div class="n">${esc(s.n)}</div><div><div class="t">${esc(s.t)}</div><div class="s">${last?'Última canción, ':''}canta la Primaria${s.libro?'. '+esc(s.libro):''}</div></div>${s.part?`<div class="talks"><small>Participaciones</small><p>${s.part.map(esc).join('<br>')}</p></div>`:''}</div>`;
 const songs=`<div class="songs">${D.segs.map(s=>item(s)).join('')}${item(D.cancionFinal,true)}</div>`;
 
 document.getElementById('when').innerHTML=`Presentación Anual de la Primaria<br>${esc(D.barrio)}, ${esc(D.fecha)}${D.hora?', '+esc(D.hora):''}`;
-document.getElementById('board').innerHTML=[["Himno inicial",D.himnoInicial.n],["Himno sacramental",D.himnoSacramental.n],["Canción final",D.cancionFinal.n]].map(([l,n])=>`<div><span>${l}</span><b>${esc(n)}</b></div>`).join('');
+document.getElementById('board').innerHTML=[["Himno inicial",D.himnoInicial.n],["Himno sacramental",D.himnoSacramental.n],["Himno final",D.himnoFinal.n]].map(([l,n])=>`<div><span>${l}</span><b>${esc(n)}</b></div>`).join('');
 
 /* Guion del obispado */
 let k=0;
@@ -207,11 +222,17 @@ const steps=[
   <p>Bienvenida: ${esc(D.bienvenidaPrimaria)}. ${D.segs.length+1} canciones y ${nPart} participaciones.</p>${songs}`,"wide"],
  ["Palabras finales de la Primaria","2 min",`<p>${esc(D.palabrasPrimaria)}</p>`],
  ["Mensaje final","2 min",`<p>${esc(D.mensajeFinal)}</p>
-  <p class="say">Agradecemos a los niños, a sus maestros y a la presidencia de la Primaria. La oración de clausura la ofrecerá ${esc(D.oracionClausura)}.</p>`],
+  <p class="say">Agradecemos a los niños, a sus maestros y a la presidencia de la Primaria. Cantaremos el himno final, número ${esc(D.himnoFinal.n)}, después del cual la oración de clausura la ofrecerá ${esc(D.oracionClausura)}.</p>`],
+ ["Himno final","3 min",`<p>Himno ${esc(D.himnoFinal.n)}${D.himnoFinal.t?`, <i>${esc(D.himnoFinal.t)}</i>`:''}. Canta la congregación.</p>`],
  ["Oración de clausura","1 min",`<p>${esc(D.oracionClausura)}</p>`],
  ["Música de postludio","",`<p>Los niños regresan con sus familias con reverencia.</p>`]
 ];
-document.getElementById('v-obispado').innerHTML=`<p class="intro">El texto en cursiva es para leer en voz alta. Duración estimada: unos ${7+3+15+primMin+5} minutos. Según el Manual General (12.1.6), la presentación no incluye ayudas visuales, disfraces ni medios.</p>
+const TL=[["Apertura",7,"#a6dc7e","Preludio, bienvenida, anuncios, himno inicial y oración"],["Asuntos",3,"#d9ecc9","Relevos y sostenimientos"],["Santa Cena",15,"#f2a65a","Himno sacramental y reparto"],["Primaria",primMin,"#6cc04a","Presentación de los niños"],["Clausura",8,"#f7cfa5","Palabras, mensaje, himno final y oración"]];
+const TOT=TL.reduce((a,t)=>a+t[1],0);let acc=0;
+const tl=`<div class="tl"><div class="tl-wrap"><div class="tl-bar">${TL.map(([k,m,c])=>`<div style="flex:${m};background:${c}"><b>${k}</b><span>${m} min</span></div>`).join('')}</div>${TOT>60?`<div class="tl-hour" style="left:${60/TOT*100}%"><span>60′</span></div>`:''}</div>
+ <div class="tl-ticks">${TL.map(([k,m])=>{const t=acc;acc+=m;return `<span style="flex:${m}">${t}′</span>`}).join('')}<span class="end">${TOT}′</span></div>
+ <ol class="tl-list">${(acc=0,TL.map(([k,m,c,d])=>{const t=acc;acc+=m;return `<li><i style="background:${c}"></i><b>Min ${t}–${acc}</b> ${k}: ${d}</li>`}).join(''))}</ol></div>`;
+document.getElementById('v-obispado').innerHTML=tl+`<p class="intro">El texto en cursiva es para leer en voz alta. Duración estimada: unos ${TOT} minutos${TOT>60?'; la línea punteada marca la hora':''}. Según el Manual General (12.1.6), la presentación no incluye ayudas visuales, disfraces ni medios.</p>
  <div class="steps">${steps.map(([t,m,h,w],i)=>`<div class="step${w?' wide':''}"><div class="i">${i+1}</div><div><h3>${t}</h3>${h}</div><div class="m">${m}</div></div>`).join('')}</div>`;
 
 }

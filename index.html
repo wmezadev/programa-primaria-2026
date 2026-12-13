@@ -111,7 +111,7 @@ footer{border-top:1px solid var(--rule);color:var(--mute);font:400 14px "Alegrey
   .board{background:none;border:1.5px solid var(--sky);padding:4px 12px}
   .board span{color:#333;font-size:9pt}.board b{color:var(--sky);font-size:18pt}
   h2{font-size:13pt;margin:12px 0 4px}
-  .flow{grid-template-columns:repeat(3,1fr)}
+  .flow{grid-template-columns:repeat(4,1fr)}
   .r{padding:4px 0}.r small{font-size:8.5pt}
   .songs{grid-template-columns:1fr 1fr;gap:6px}
   .item{background:none;border:1px solid #cfe0c4;padding:6px 10px}
@@ -119,7 +119,7 @@ footer{border-top:1px solid var(--rule);color:var(--mute);font:400 14px "Alegrey
   .steps{columns:2;column-gap:18px}
   .step{padding:6px 0}.step h3{font-size:11pt}.step p,.step label{font-size:10pt}.step label{min-height:0}
   .intro{font-size:9pt}
-  .farewell{margin-top:12px;padding-top:8px}.farewell svg{width:2.2in;margin-top:4px}.close{font-size:12pt}
+  .farewell{margin-top:8px;padding-top:6px}.farewell svg{width:1.7in;margin-top:2px}.close{font-size:12pt}
 }
 </style>
 <footer class="wrap">Para imprimir o guardar en PDF, abre esta página en el navegador y usa Ctrl+P. Cabe en una hoja tamaño carta.</footer>
@@ -142,6 +142,7 @@ const D={
     {n:"1009",t:"Getsemaní",libro:"Himnos — Para el hogar y la Iglesia",part:["Brianna","Annie","Samuel"]}
   ],
   cancionFinal:{n:"58",t:"Sigue al Profeta"},
+  himnoFinal:{n:"203",t:""},
   palabrasPrimaria:"Presidencia de la Primaria",
   mensajeFinal:"Obispo Luis Hernández",
   oracionClausura:"Ivaneth Quintero"
@@ -172,11 +173,11 @@ const nPart=D.segs.reduce((a,s)=>a+s.part.length,0);
 const primMin=Math.round(1+3*(D.segs.length+1)+0.75*nPart);
 const r=(l,v)=>`<div class="r"><small>${l}</small><b>${v}</b></div>`;
 const hy=h=>`<span class="n">${esc(h.n)}</span>${esc(h.t)}`;
-const item=(s,last)=>`<div class="item"><div class="n">${esc(s.n)}</div><div><div class="t">${esc(s.t)}</div><div class="s">${last?'Canción final, ':''}canta la Primaria${s.libro?'. '+esc(s.libro):''}</div></div>${s.part?`<div class="talks"><small>Participaciones</small><p>${s.part.map(esc).join('<br>')}</p></div>`:''}</div>`;
+const item=(s,last)=>`<div class="item"><div class="n">${esc(s.n)}</div><div><div class="t">${esc(s.t)}</div><div class="s">${last?'Última canción, ':''}canta la Primaria${s.libro?'. '+esc(s.libro):''}</div></div>${s.part?`<div class="talks"><small>Participaciones</small><p>${s.part.map(esc).join('<br>')}</p></div>`:''}</div>`;
 const songs=`<div class="songs">${D.segs.map(s=>item(s)).join('')}${item(D.cancionFinal,true)}</div>`;
 
 document.getElementById('when').textContent=`${D.barrio}, ${D.fecha}${D.hora?', '+D.hora:''}`;
-document.getElementById('board').innerHTML=[["Himno inicial",D.himnoInicial.n],["Himno sacramental",D.himnoSacramental.n],["Canción final",D.cancionFinal.n]].map(([l,n])=>`<div><span>${l}</span><b>${esc(n)}</b></div>`).join('');
+document.getElementById('board').innerHTML=[["Himno inicial",D.himnoInicial.n],["Himno sacramental",D.himnoSacramental.n],["Himno final",D.himnoFinal.n]].map(([l,n])=>`<div><span>${l}</span><b>${esc(n)}</b></div>`).join('');
 
 /* Programa para la congregación */
 document.getElementById('v-congregacion').innerHTML=`
@@ -190,7 +191,7 @@ document.getElementById('v-congregacion').innerHTML=`
  <h2>Presentación de los niños <small>${D.segs.length+1} canciones</small></h2>
  ${songs}
  <h2>Clausura</h2>
- <div class="flow">${r("Palabras finales",esc(D.palabrasPrimaria))}${r("Mensaje final",esc(D.mensajeFinal))}${r("Oración de clausura",esc(D.oracionClausura))}</div>
+ <div class="flow">${r("Palabras finales",esc(D.palabrasPrimaria))}${r("Mensaje final",esc(D.mensajeFinal))}${r("Himno final",hy(D.himnoFinal))}${r("Oración de clausura",esc(D.oracionClausura))}</div>
  <div class="farewell"><p class="close">Gracias por acompañar a nuestros niños.</p><svg viewBox="0 0 330 112" aria-hidden="true">${friends()}</svg></div>`;
 
 }
